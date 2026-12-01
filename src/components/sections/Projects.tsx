@@ -18,20 +18,30 @@ import {
   useEffect,
   useMemo,
 } from "react";
-import { projects } from "@/data/portfolio";
+import { projects, type ProjectItem, type ProjectLink } from "@/data/portfolio";
 
 /* ════════════════════════════════════════════════════════
    ①  PER-PROJECT METADATA
    ════════════════════════════════════════════════════════ */
 const META = {
+  "geovista-ai": {
+    accent: "#00f0ff",
+    accentDark: "#00f0ff",
+    accentLight: "#0284c7",
+    cat: "3D Geospatial AI",
+    num: "01",
+    year: "2026",
+    gradient: ["#00f0ff26", "#0ea5e915", "transparent"],
+    iconEl: IconGeoVista,
+  },
   cersai: {
-    accent: "#00d4ff",
-    accentDark: "#00d4ff",
+    accent: "#38bdf8",
+    accentDark: "#38bdf8",
     accentLight: "#0284c7",
     cat: "Enterprise Platform",
-    num: "01",
+    num: "02",
     year: "2024",
-    gradient: ["#00d4ff22", "#006eff11", "transparent"],
+    gradient: ["#38bdf822", "#006eff11", "transparent"],
     iconEl: IconShield,
   },
   "legacy-assurance": {
@@ -39,7 +49,7 @@ const META = {
     accentDark: "#b46fff",
     accentLight: "#7c3aed",
     cat: "AI Automation",
-    num: "02",
+    num: "03",
     year: "2024",
     gradient: ["#b46fff22", "#6d28d911", "transparent"],
     iconEl: IconBrain,
@@ -49,7 +59,7 @@ const META = {
     accentDark: "#ffb020",
     accentLight: "#d97706",
     cat: "Web Platform",
-    num: "03",
+    num: "04",
     year: "2023",
     gradient: ["#ffb02022", "#f5920011", "transparent"],
     iconEl: IconCoin,
@@ -59,7 +69,7 @@ const META = {
     accentDark: "#34e89e",
     accentLight: "#059669",
     cat: "Chrome Extension",
-    num: "04",
+    num: "05",
     year: "2023",
     gradient: ["#34e89e22", "#10b98111", "transparent"],
     iconEl: IconPuzzle,
@@ -67,11 +77,78 @@ const META = {
 } as const;
 
 type ProjectId = keyof typeof META;
-type Project = (typeof projects)[number];
+type Project = ProjectItem;
 
 /* ════════════════════════════════════════════════════════
    ②  ANIMATED SVG ICONS
    ════════════════════════════════════════════════════════ */
+function IconGeoVista({ color, size = 72 }: { color: string; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 72 72" fill="none">
+      {/* outer 3D globe ring */}
+      <motion.circle
+        cx="36"
+        cy="36"
+        r="25"
+        stroke={color}
+        strokeWidth="1.6"
+        fill={`${color}12`}
+        animate={{ scale: [1, 1.03, 1] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      />
+      {/* latitude / longitude ellipses */}
+      <motion.ellipse
+        cx="36"
+        cy="36"
+        rx="25"
+        ry="10"
+        stroke={color}
+        strokeWidth="1.1"
+        strokeDasharray="3 3"
+        opacity={0.75}
+        animate={{ rotate: [0, 360] }}
+        transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+        style={{ transformOrigin: "36px 36px" }}
+      />
+      <ellipse
+        cx="36"
+        cy="36"
+        rx="11"
+        ry="25"
+        stroke={color}
+        strokeWidth="1.1"
+        opacity={0.55}
+      />
+      {/* terrain peak contour */}
+      <motion.path
+        d="M17 44 L28 31 L36 37 L45 25 L55 44"
+        stroke={color}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill={`${color}18`}
+        animate={{ opacity: [0.7, 1, 0.7] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+      />
+      {/* AI routing beacons */}
+      {[
+        [28, 31],
+        [45, 25],
+        [36, 37],
+      ].map(([cx, cy], idx) => (
+        <motion.circle
+          key={idx}
+          cx={cx}
+          cy={cy}
+          r="2.6"
+          fill={color}
+          animate={{ scale: [0.85, 1.45, 0.85], opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 2, delay: idx * 0.45, repeat: Infinity }}
+        />
+      ))}
+    </svg>
+  );
+}
 function IconShield({ color, size = 72 }: { color: string; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 72 72" fill="none">
@@ -242,50 +319,144 @@ function Particles({ color, count = 8 }: { color: string; count?: number }) {
 }
 
 /* ════════════════════════════════════════════════════════
-   ⑤  BENTO CARD  (flip on hover, expand on click)
+   ⑤  FEATURED VISUAL PREVIEW (GeoVista AI Architecture)
+   ════════════════════════════════════════════════════════ */
+function GeoVistaArchPreview({ accent }: { accent: string }) {
+  const capabilities = [
+    "3D Terrain & Mini Maps",
+    "Gemini & OpenAI Tool Calling",
+    "Live Traffic & Weather",
+    "Smart Route Navigation",
+    "Emergency Assistance",
+  ];
+
+  return (
+    <div
+      className="relative flex flex-col justify-between overflow-hidden rounded-xl border p-4"
+      style={{
+        borderColor: `${accent}30`,
+        background: `linear-gradient(155deg, color-mix(in srgb, ${accent} 10%, var(--surface)) 0%, color-mix(in srgb, var(--background) 92%, transparent) 100%)`,
+      }}
+    >
+      {/* Topographic grid background */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-25"
+        style={{
+          backgroundImage: `linear-gradient(${accent}33 1px, transparent 1px), linear-gradient(90deg, ${accent}33 1px, transparent 1px)`,
+          backgroundSize: "22px 22px",
+        }}
+      />
+
+      {/* Header */}
+      <div className="relative z-10 flex items-center justify-between gap-2">
+        <span className="font-mono text-[9px] uppercase tracking-widest text-[var(--muted)]">
+          3D Geospatial Engine
+        </span>
+        <span
+          className="rounded-full px-2 py-0.5 font-mono text-[9px] font-semibold"
+          style={{ color: accent, background: `${accent}18`, border: `1px solid ${accent}35` }}
+        >
+          MapLibre + Three.js
+        </span>
+      </div>
+
+      {/* Animated vector terrain & route arc */}
+      <div className="relative z-10 my-3 flex items-center justify-center">
+        <svg viewBox="0 0 240 100" fill="none" className="h-24 w-full">
+          {/* Elevation contour paths */}
+          <motion.path
+            d="M10 82 Q55 48 95 62 T175 38 T230 58"
+            stroke={accent}
+            strokeWidth="1.5"
+            strokeOpacity="0.65"
+            fill="none"
+            animate={{ pathLength: [0.85, 1, 0.85] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <path
+            d="M10 90 Q65 65 115 74 T195 52 T230 68"
+            stroke={accent}
+            strokeWidth="1"
+            strokeOpacity="0.3"
+            fill="none"
+          />
+          {/* Smart navigation route curve */}
+          <motion.path
+            d="M36 74 C76 28, 138 22, 198 34"
+            stroke="#34e89e"
+            strokeWidth="2"
+            strokeDasharray="4 4"
+            fill="none"
+            animate={{ strokeDashoffset: [0, -24] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: "linear" }}
+          />
+          {/* Waypoint nodes */}
+          <circle cx="36" cy="74" r="4" fill={accent} />
+          <motion.circle
+            cx="120"
+            cy="31"
+            r="5"
+            fill="#b46fff"
+            animate={{ scale: [1, 1.35, 1], opacity: [0.75, 1, 0.75] }}
+            transition={{ duration: 2.2, repeat: Infinity }}
+          />
+          <circle cx="198" cy="34" r="4.5" fill="#34e89e" />
+        </svg>
+      </div>
+
+      {/* Verified capabilities list */}
+      <div className="relative z-10 flex flex-wrap gap-1.5">
+        {capabilities.map((cap) => (
+          <span
+            key={cap}
+            className="rounded-md border border-[var(--border)] bg-[var(--background)]/75 px-2 py-0.5 font-mono text-[9px] text-[var(--muted)]"
+          >
+            {cap}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════════════════════
+   ⑥  BENTO CARD  (interactive 3D tilt, expand on click)
    ════════════════════════════════════════════════════════ */
 function BentoCard({
-  project, index, onOpen, span,
+  project, index, onOpen, span, featured = false,
 }: {
-  project: Project; index: number; onOpen: (p: Project) => void; span?: string;
+  project: Project; index: number; onOpen: (p: Project) => void; span?: string; featured?: boolean;
 }) {
-  const [flipped, setFlipped] = useState(false);
-  const { ref, sRx, sRy, scale, onMove, onLeave } = useTilt(10);
+  const { ref, sRx, sRy, scale, onMove, onLeave } = useTilt(featured ? 6 : 10);
   const meta = META[project.id as ProjectId];
   const Icon = meta.iconEl;
-
-  /* accent resolved from CSS var */
   const accent = meta.accent;
 
   return (
     <motion.div
-      className={`group relative ${span ?? ""}`}
+      className={`group relative h-full ${span ?? ""}`}
       initial={{ opacity: 0, y: 64, rotateX: -8 }}
       whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ type: "spring", stiffness: 80, damping: 18, delay: index * 0.11 }}
+      transition={{ type: "spring", stiffness: 80, damping: 18, delay: index * 0.1 }}
       style={{ perspective: 1200 }}
     >
       <motion.div
         ref={ref}
         style={{ rotateX: sRx, rotateY: sRy, scale, transformStyle: "preserve-3d" } as unknown as React.CSSProperties}
         onMouseMove={onMove}
-        onMouseLeave={() => { onLeave(); setFlipped(false); }}
+        onMouseLeave={onLeave}
         className="relative h-full cursor-pointer"
-        onClick={() => flipped ? onOpen(project) : setFlipped(true)}
+        onClick={() => onOpen(project)}
         data-cursor="pointer"
       >
-        {/* ── FRONT ── */}
         <div
-          className="relative flex h-full min-h-[230px] flex-col overflow-hidden rounded-2xl border p-6"
+          className="relative flex h-full min-h-[260px] flex-col overflow-hidden rounded-2xl border p-6 transition-shadow duration-300 group-hover:shadow-2xl"
           style={{
-            backfaceVisibility: "hidden",
-            WebkitBackfaceVisibility: "hidden",
-            borderColor: `${accent}30`,
-            background: `linear-gradient(145deg, color-mix(in srgb,${accent} 10%, var(--surface)) 0%, var(--surface) 55%)`,
-            boxShadow: `0 0 0 0 ${accent}00`,
-            transition: "box-shadow .3s",
-          } as React.CSSProperties}
+            borderColor: featured ? `${accent}48` : `${accent}30`,
+            background: `linear-gradient(145deg, color-mix(in srgb,${accent} ${featured ? "13%" : "10%"}, var(--surface)) 0%, var(--surface) 58%)`,
+            boxShadow: featured ? `0 0 40px ${accent}14` : `0 0 0 0 ${accent}00`,
+          }}
         >
           {/* radial glow */}
           <motion.div
@@ -295,78 +466,116 @@ function BentoCard({
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           />
 
-          <Particles color={accent} />
+          <Particles color={accent} count={featured ? 10 : 7} />
 
-          {/* floating 3-D icon */}
-          <motion.div
-            className="pointer-events-none absolute right-4 top-4"
-            animate={{ y: [0, -7, 0], rotateY: [0, 18, 0] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-            style={{ filter: `drop-shadow(0 6px 16px ${accent}55)` }}
-          >
-            <Icon color={accent} size={64} />
-          </motion.div>
+          {/* floating 3-D icon (for standard cards) */}
+          {!featured && (
+            <motion.div
+              className="pointer-events-none absolute right-4 top-4"
+              animate={{ y: [0, -7, 0], rotateY: [0, 18, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              style={{ filter: `drop-shadow(0 6px 16px ${accent}55)` }}
+            >
+              <Icon color={accent} size={60} />
+            </motion.div>
+          )}
 
           {/* meta row */}
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-mono text-[10px] font-bold tracking-[0.25em]" style={{ color: accent }}>{meta.num}</span>
+          <div className="relative z-10 flex items-center gap-2 flex-wrap">
+            <span className="font-mono text-[11px] font-bold tracking-[0.22em]" style={{ color: accent }}>{meta.num}</span>
             <div className="h-px w-6" style={{ background: `${accent}50` }} />
-            <span className="rounded-full border px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider"
+            <span className="rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider"
               style={{ color: accent, borderColor: `${accent}40`, background: `${accent}12` }}>
               {meta.cat}
             </span>
-            <span className="ml-auto font-mono text-[9px] text-[var(--muted)]">{meta.year}</span>
-          </div>
-
-          {/* title */}
-          <h3 className="mt-4 text-lg font-bold leading-snug text-[var(--foreground)] sm:text-xl"
-            style={{ textShadow: `0 0 30px ${accent}22` }}>
-            {project.shortTitle}
-          </h3>
-
-          {/* desc */}
-          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)] line-clamp-3">{project.description}</p>
-
-          {/* tags */}
-          <div className="mt-auto pt-4 flex flex-wrap gap-1.5">
-            {project.tags.slice(0, 3).map((t) => (
-              <span key={t} className="rounded-full px-2.5 py-0.5 font-mono text-[9px]"
-                style={{ color: accent, background: `${accent}12`, border: `1px solid ${accent}25` }}>
-                {t}
+            {project.status && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-emerald-400">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                {project.status}
               </span>
-            ))}
+            )}
+            <span className="ml-auto font-mono text-[11px] text-[var(--muted)]">{meta.year}</span>
           </div>
 
-          {/* flip hint */}
-          <motion.div
-            className="mt-3 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em]"
-            style={{ color: accent }}
-            animate={{ opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          >
-            <span>Hover → flip</span>
-            <motion.span animate={{ x: [0, 3, 0] }} transition={{ duration: 1, repeat: Infinity }}>›</motion.span>
-          </motion.div>
+          {/* content layout */}
+          <div className={`relative z-10 mt-4 flex flex-1 flex-col ${featured ? "lg:grid lg:grid-cols-12 lg:gap-6 lg:items-stretch" : ""}`}>
+            <div className={`flex flex-col ${featured ? "lg:col-span-7" : "flex-1"}`}>
+              <h3
+                className={`font-display font-bold leading-snug text-[var(--foreground)] ${featured ? "text-2xl sm:text-[1.6rem]" : "pr-14 text-lg sm:text-xl"}`}
+                style={{ textShadow: `0 0 30px ${accent}22` }}
+              >
+                {featured ? project.title : project.shortTitle}
+              </h3>
 
-          {/* live links */}
-          {(project as any).links?.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-2">
-              {(project as any).links.map((link: { label: string; url: string }) => (
-                <a
-                  key={link.url}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[9px] transition-opacity hover:opacity-80"
-                  style={{ color: accent, background: `${accent}18`, border: `1px solid ${accent}35` }}
+              <p className={`mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[var(--muted)] ${featured ? "line-clamp-4" : "line-clamp-3"}`}>
+                {project.description}
+              </p>
+
+              {/* technology badges */}
+              <div className="mt-auto pt-4 flex flex-wrap gap-1.5">
+                {(featured ? project.tags : project.tags.slice(0, 5)).map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full px-2.5 py-0.5 font-mono text-[11px]"
+                    style={{ color: accent, background: `${accent}12`, border: `1px solid ${accent}28` }}
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+
+              {/* action row */}
+              <div className="mt-4 flex flex-wrap items-center gap-2.5 pt-2">
+                {project.links.map((link: ProjectLink) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider transition-all ${
+                      featured
+                        ? "bg-[var(--accent)] text-black shadow-md shadow-[var(--accent)]/25 hover:opacity-90"
+                        : "hover:opacity-85"
+                    }`}
+                    style={
+                      featured
+                        ? undefined
+                        : { color: accent, background: `${accent}18`, border: `1px solid ${accent}40` }
+                    }
+                  >
+                    <span>{link.label}</span>
+                    <span>↗</span>
+                  </a>
+                ))}
+
+                <span
+                  className="ml-auto inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.16em] transition-transform group-hover:translate-x-1"
+                  style={{ color: accent }}
                 >
-                  <span>{link.label}</span>
-                  <span>↗</span>
-                </a>
-              ))}
+                  <span>Full Details</span>
+                  <span>→</span>
+                </span>
+              </div>
             </div>
-          )}
+
+            {featured && (
+              <div className="mt-5 flex flex-col justify-between gap-3 lg:col-span-5 lg:mt-0">
+                {project.screenshot ? (
+                  <div className="relative h-full min-h-[180px] overflow-hidden rounded-xl border border-[var(--border)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={project.screenshot}
+                      alt={`${project.shortTitle} preview`}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <GeoVistaArchPreview accent={accent} />
+                )}
+              </div>
+            )}
+          </div>
 
           {/* bottom line sweep */}
           <motion.div className="absolute bottom-0 left-0 h-[2px] rounded-b-2xl"
@@ -376,62 +585,13 @@ function BentoCard({
             transition={{ duration: 1.4, delay: index * 0.15 + 0.5 }}
           />
         </div>
-
-        {/* ── BACK ── */}
-        <div
-          className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border p-6"
-          style={{
-            backfaceVisibility: "hidden",
-            WebkitBackfaceVisibility: "hidden",
-            transform: "rotateY(180deg)",
-            borderColor: `${accent}50`,
-            background: `linear-gradient(145deg, color-mix(in srgb,${accent} 16%, var(--surface)) 0%, var(--surface) 60%)`,
-          } as React.CSSProperties}
-        >
-          <motion.div className="pointer-events-none absolute inset-0 rounded-2xl"
-            style={{ background: `radial-gradient(ellipse at 80% 0%, ${accent}25, transparent 60%)` }} />
-
-          <div className="flex items-center justify-between gap-2 flex-wrap">
-            <span className="font-mono text-[9px] uppercase tracking-widest" style={{ color: accent }}>{meta.cat}</span>
-            <span className="rounded-full px-2.5 py-1 font-mono text-[9px]"
-              style={{ color: accent, background: `${accent}20`, border: `1px solid ${accent}40` }}>
-              Click to expand ↗
-            </span>
-          </div>
-
-          <h3 className="mt-3 text-base font-bold text-[var(--foreground)]">{project.shortTitle}</h3>
-
-          <ul className="mt-3 space-y-2 flex-1">
-            {project.highlights.slice(0, 3).map((h, i) => (
-              <motion.li key={i}
-                initial={{ opacity: 0, x: -12 }}
-                animate={{ opacity: flipped ? 1 : 0, x: flipped ? 0 : -12 }}
-                transition={{ delay: i * 0.09 + 0.15, type: "spring", stiffness: 200 }}
-                className="flex gap-2 text-xs leading-relaxed text-[var(--muted)]"
-              >
-                <motion.span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent }}
-                  animate={{ scale: [1, 1.5, 1] }} transition={{ duration: 2, delay: i * 0.4, repeat: Infinity }} />
-                {h}
-              </motion.li>
-            ))}
-          </ul>
-
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {project.tags.map((t) => (
-              <span key={t} className="rounded-full px-2 py-0.5 font-mono text-[8px] uppercase"
-                style={{ color: accent, background: `${accent}18`, border: `1px solid ${accent}35` }}>
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
       </motion.div>
     </motion.div>
   );
 }
 
 /* ════════════════════════════════════════════════════════
-   ⑥  HORIZONTAL CAROUSEL CARD
+   ⑦  HORIZONTAL CAROUSEL CARD
    ════════════════════════════════════════════════════════ */
 function CarouselCard({ project, active, onClick }: { project: Project; active: boolean; onClick: () => void }) {
   const meta = META[project.id as ProjectId];
@@ -449,10 +609,10 @@ function CarouselCard({ project, active, onClick }: { project: Project; active: 
         z: active ? 0 : -60,
       }}
       transition={{ type: "spring", stiffness: 140, damping: 22 }}
-      className="relative w-[280px] sm:w-[340px] md:w-[400px] shrink-0 cursor-pointer"
+      className="relative w-[290px] sm:w-[350px] md:w-[410px] shrink-0 cursor-pointer"
       style={{ transformStyle: "preserve-3d" } as React.CSSProperties}
     >
-      <div className="relative h-[480px] overflow-hidden rounded-3xl border"
+      <div className="relative h-[500px] overflow-hidden rounded-3xl border"
         style={{
           borderColor: active ? `${accent}60` : `${accent}20`,
           background: `linear-gradient(160deg, color-mix(in srgb,${accent} 12%, var(--surface)) 0%, var(--surface) 55%)`,
@@ -468,42 +628,66 @@ function CarouselCard({ project, active, onClick }: { project: Project; active: 
         <Particles color={accent} count={6} />
 
         {/* icon */}
-        <motion.div className="absolute right-5 top-5"
+        <motion.div className="absolute right-5 top-14"
           animate={{ y: [0, -8, 0], rotateZ: [0, 4, -4, 0] }}
           transition={{ duration: 5, repeat: Infinity }}
           style={{ filter: `drop-shadow(0 8px 24px ${accent}60)` }}
         >
-          <Icon color={accent} size={72} />
+          <Icon color={accent} size={68} />
         </motion.div>
 
         <div className="flex h-full flex-col p-7">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <span className="font-mono text-[10px] font-bold tracking-[0.25em]" style={{ color: accent }}>{meta.num}</span>
             <div className="h-px flex-1" style={{ background: `${accent}30` }} />
+            {project.status && (
+              <span className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[8px] uppercase text-emerald-400">
+                {project.status}
+              </span>
+            )}
             <span className="rounded-full px-2.5 py-0.5 font-mono text-[9px] uppercase"
               style={{ color: accent, background: `${accent}18`, border: `1px solid ${accent}35` }}>{meta.cat}</span>
           </div>
 
           <div className="mt-auto">
-            <h3 className="text-2xl font-bold leading-tight text-[var(--foreground)] sm:text-3xl">{project.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{project.description}</p>
+            <h3 className="text-xl font-bold leading-tight text-[var(--foreground)] sm:text-2xl">{project.title}</h3>
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--muted)] line-clamp-3">{project.description}</p>
 
-            <div className="mt-4 flex flex-wrap gap-2">
-              {project.tags.map((t) => (
-                <span key={t} className="rounded-full px-2.5 py-1 font-mono text-[10px]"
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {project.tags.slice(0, 6).map((t) => (
+                <span key={t} className="rounded-full px-2.5 py-0.5 font-mono text-[10px]"
                   style={{ color: accent, background: `${accent}15`, border: `1px solid ${accent}30` }}>
                   {t}
                 </span>
               ))}
+              {project.tags.length > 6 && (
+                <span className="rounded-full px-2.5 py-0.5 font-mono text-[10px] text-[var(--muted)] border border-[var(--border)]">
+                  +{project.tags.length - 6} more
+                </span>
+              )}
             </div>
 
-            <motion.div className="mt-6 flex items-center gap-2 font-mono text-xs"
-              style={{ color: accent }}
-              animate={{ x: active ? [0, 4, 0] : 0 }}
-              transition={{ duration: 1.5, repeat: Infinity }}>
-              <span className="uppercase tracking-widest">View project</span>
-              <span>→</span>
-            </motion.div>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              {project.links[0] && (
+                <a
+                  href={project.links[0].url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-black hover:opacity-90"
+                >
+                  <span>{project.links[0].label}</span>
+                  <span>↗</span>
+                </a>
+              )}
+              <motion.div className="flex items-center gap-1.5 font-mono text-xs"
+                style={{ color: accent }}
+                animate={{ x: active ? [0, 4, 0] : 0 }}
+                transition={{ duration: 1.5, repeat: Infinity }}>
+                <span className="uppercase tracking-widest">Details</span>
+                <span>→</span>
+              </motion.div>
+            </div>
           </div>
         </div>
 
@@ -518,7 +702,7 @@ function CarouselCard({ project, active, onClick }: { project: Project; active: 
 }
 
 /* ════════════════════════════════════════════════════════
-   ⑦  MODAL
+   ⑧  MODAL
    ════════════════════════════════════════════════════════ */
 function ProjectModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
   useEffect(() => {
@@ -533,6 +717,7 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
         const meta = META[project.id as ProjectId];
         const Icon = meta.iconEl;
         const accent = meta.accent;
+        const isGeoVista = project.id === "geovista-ai";
         return (
           <motion.div key="backdrop"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -574,12 +759,18 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
                     <Icon color={accent} size={76} />
                   </motion.div>
 
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-0 pr-8">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-wider"
                         style={{ color: accent, background: `${accent}18`, border: `1px solid ${accent}35` }}>
                         {meta.cat}
                       </span>
+                      {project.status && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                          {project.status}
+                        </span>
+                      )}
                       <span className="font-mono text-[10px] text-[var(--muted)]">{meta.year}</span>
                     </div>
                     <h2 className="mt-3 text-2xl font-bold leading-tight text-[var(--foreground)] sm:text-3xl">
@@ -610,7 +801,7 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
                       <motion.span key={t}
                         initial={{ opacity: 0, scale: 0.75 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: i * 0.06 + 0.3, type: "spring", stiffness: 250 }}
+                        transition={{ delay: i * 0.04 + 0.25, type: "spring", stiffness: 250 }}
                         className="rounded-full px-3 py-1 font-mono text-xs font-semibold"
                         style={{ color: accent, background: `${accent}16`, border: `1px solid ${accent}38` }}>
                         {t}
@@ -619,17 +810,17 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
                   </div>
                 </div>
 
-                {/* achievements */}
+                {/* achievements / responsibilities */}
                 <div className="mt-7">
                   <h4 className="mb-4 font-mono text-[10px] uppercase tracking-[0.3em]" style={{ color: accent }}>
-                    Key Achievements
+                    {isGeoVista ? "Technical Responsibilities" : "Key Achievements"}
                   </h4>
                   <ul className="space-y-3.5">
                     {project.highlights.map((h, i) => (
                       <motion.li key={i}
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: i * 0.09 + 0.38, type: "spring", stiffness: 200, damping: 20 }}
+                        transition={{ delay: i * 0.08 + 0.3, type: "spring", stiffness: 200, damping: 20 }}
                         className="flex gap-3 text-sm leading-relaxed text-[var(--muted)]"
                       >
                         <motion.span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
@@ -644,13 +835,13 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
                 </div>
 
                 {/* live project links */}
-                {(project as any).links?.length > 0 && (
+                {project.links.length > 0 && (
                   <div className="mt-7">
                     <h4 className="mb-3 font-mono text-[10px] uppercase tracking-[0.3em]" style={{ color: accent }}>
-                      Live Links
+                      Live Deployment
                     </h4>
                     <div className="flex flex-wrap gap-3">
-                      {(project as any).links.map((link: { label: string; url: string }, i: number) => (
+                      {project.links.map((link: ProjectLink, i: number) => (
                         <motion.a
                           key={link.url}
                           href={link.url}
@@ -658,16 +849,22 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
                           rel="noopener noreferrer"
                           initial={{ opacity: 0, y: 8 }}
                           animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: i * 0.1 + 0.5 }}
+                          transition={{ delay: i * 0.1 + 0.45 }}
                           whileHover={{ scale: 1.05 }}
                           whileTap={{ scale: 0.97 }}
-                          className="flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs font-semibold transition-all"
-                          style={{
-                            color: accent,
-                            background: `${accent}18`,
-                            border: `1.5px solid ${accent}50`,
-                            boxShadow: `0 0 12px ${accent}20`,
-                          }}
+                          className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs font-semibold transition-all ${
+                            isGeoVista ? "bg-[var(--accent)] text-black shadow-lg shadow-[var(--accent)]/25" : ""
+                          }`}
+                          style={
+                            isGeoVista
+                              ? undefined
+                              : {
+                                  color: accent,
+                                  background: `${accent}18`,
+                                  border: `1.5px solid ${accent}50`,
+                                  boxShadow: `0 0 12px ${accent}20`,
+                                }
+                          }
                           onClick={(e) => e.stopPropagation()}
                         >
                           <span>{link.label}</span>
@@ -705,7 +902,7 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
 }
 
 /* ════════════════════════════════════════════════════════
-   ⑧  VIEW TOGGLE
+   ⑨  VIEW TOGGLE
    ════════════════════════════════════════════════════════ */
 type ViewMode = "grid" | "carousel";
 
@@ -736,7 +933,7 @@ function ViewToggle({ mode, onChange }: { mode: ViewMode; onChange: (v: ViewMode
 }
 
 /* ════════════════════════════════════════════════════════
-   ⑨  SECTION HEADER
+   ⑩  SECTION HEADER
    ════════════════════════════════════════════════════════ */
 function SectionHeader({ mode, onModeChange }: { mode: ViewMode; onModeChange: (v: ViewMode) => void }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -771,7 +968,7 @@ function SectionHeader({ mode, onModeChange }: { mode: ViewMode; onModeChange: (
           initial={{ opacity: 0, y: 14 }} animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          Enterprise platforms · AI automation · Developer tools
+          3D Geospatial AI · Enterprise platforms · AI automation · Developer tools
         </motion.p>
       </div>
 
@@ -788,22 +985,24 @@ function SectionHeader({ mode, onModeChange }: { mode: ViewMode; onModeChange: (
 }
 
 /* ════════════════════════════════════════════════════════
-   ⑩  BENTO GRID VIEW
+   ⑪  BENTO GRID VIEW
    ════════════════════════════════════════════════════════ */
 function BentoGrid({ onOpen }: { onOpen: (p: Project) => void }) {
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-      {/* project 0 — full width on lg */}
+      {/* project 0 (GeoVista AI) — featured 2-col span */}
       <div className="sm:col-span-2 lg:col-span-2">
-        <BentoCard project={projects[0]} index={0} onOpen={onOpen} />
+        <BentoCard project={projects[0]} index={0} onOpen={onOpen} featured />
       </div>
-      {/* project 1 */}
+      {/* project 1 (CERSAI) */}
       <BentoCard project={projects[1]} index={1} onOpen={onOpen} />
-      {/* project 2 */}
+      {/* project 2 (Legacy Assurance) */}
       <BentoCard project={projects[2]} index={2} onOpen={onOpen} />
-      {/* project 3 — span 2 on sm */}
-      <div className="sm:col-span-1 lg:col-span-1">
-        <BentoCard project={projects[3]} index={3} onOpen={onOpen} />
+      {/* project 3 (CryptoFundsToday) */}
+      <BentoCard project={projects[3]} index={3} onOpen={onOpen} />
+      {/* project 4 (DeveloperBuddy) */}
+      <div className="sm:col-span-2 lg:col-span-1">
+        <BentoCard project={projects[4]} index={4} onOpen={onOpen} />
       </div>
     </div>
   );

@@ -241,21 +241,21 @@ export function AiWorkflow() {
   const flowNodes = [
     {
       label: "AI",
-      sublabel: "Agents & LLMs",
+      sublabel: "Gemini & OpenAI Agents",
       color: "#00f0ff",
       delay: 0.1,
       icon: <IconAI />,
     },
     {
       label: "RAG",
-      sublabel: "Vector Retrieval",
+      sublabel: "Context & Spatial Data",
       color: "#b46fff",
       delay: 0.35,
       icon: <IconRAG />,
     },
     {
       label: "Automation",
-      sublabel: "API Pipelines",
+      sublabel: "REST & Redis Pipelines",
       color: "#34e89e",
       delay: 0.6,
       icon: <IconAutomation />,
@@ -350,14 +350,14 @@ export function AiWorkflow() {
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-base font-bold text-[var(--foreground)]">
+                  <h3 className="mt-4 font-display text-lg font-bold text-[var(--foreground)]">
                     {pillar.title}
                   </h3>
                   <div className="mt-0.5 font-mono text-xs font-medium text-[var(--accent)]">
                     {pillar.tagline}
                   </div>
 
-                  <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
                     {pillar.description}
                   </p>
                 </div>
@@ -389,13 +389,22 @@ export function AiWorkflow() {
 
         {/* Production Highlight */}
         <div className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/50 p-4 text-center">
-          <p className="text-xs text-[var(--muted)]">
+          <p className="text-xs leading-relaxed text-[var(--muted)]">
             <span className="font-semibold text-[var(--foreground)]">Production Proven:</span>{" "}
-            Implemented AI-driven placeholder extraction and automated variable generation in production for the{" "}
+            Built multi-model Gemini AI &amp; OpenAI tool-calling agents, smart navigation, and real-time traffic/weather pipelines for{" "}
+            <a
+              href="https://geovista-ai.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[var(--accent)] hover:underline"
+            >
+              GeoVista AI
+            </a>
+            , alongside AI-driven placeholder extraction and campaign automation in{" "}
             <a href="#projects" className="font-medium text-[var(--accent)] hover:underline">
               Legacy Assurance
-            </a>{" "}
-            document platform.
+            </a>
+            .
           </p>
         </div>
       </div>

@@ -14,7 +14,7 @@ if (typeof window !== "undefined") {
 const stats = [
   { label: "Years Experience", value: "4+", numeric: 4, suffix: "+" },
   { label: "Stack Depth", value: "Full", numeric: null, suffix: "" },
-  { label: "Primary Focus", value: "Frontend", numeric: null, suffix: "" },
+  { label: "Primary Focus", value: "Web & AI", numeric: null, suffix: "" },
   { label: "Based In", value: "India", numeric: null, suffix: "" },
 ];
 
@@ -106,13 +106,14 @@ export function About() {
           {/* Left — summary text */}
           <div ref={textRef} style={{ opacity: 0 }} className="lg:col-span-3">
             <div className="glass-card p-8 md:p-10">
-              <p className="text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+              <p className="text-base leading-[1.75] text-[var(--muted)] sm:text-[1.075rem]">
                 {summary}
               </p>
-              <p className="mt-6 text-base leading-relaxed text-[var(--muted)]">
-                Strong background integrating RESTful APIs and optimizing application performance.
-                From secure authentication systems to role-based CMS platforms — I bring full-stack
-                perspective to every frontend challenge.
+              <p className="mt-6 text-base leading-[1.75] text-[var(--muted)] sm:text-[1.05rem]">
+                Strong background architecting full-stack Next.js platforms, interactive 3D geospatial
+                experiences, RESTful APIs, and cloud caching layers. From AI agent tool-calling
+                systems like GeoVista AI to enterprise authentication and role-based CMS platforms —
+                I bring full-stack depth to every engineering challenge.
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -120,13 +121,13 @@ export function About() {
                   <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
                     Location
                   </span>
-                  <p className="mt-1 text-sm text-[var(--foreground)]">{personalInfo.location}</p>
+                  <p className="mt-1.5 text-sm sm:text-base font-medium text-[var(--foreground)]">{personalInfo.location}</p>
                 </div>
                 <div>
                   <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
                     Focus Area
                   </span>
-                  <p className="mt-1 text-sm text-[var(--foreground)]">React.js, Next.js & Frontend Architecture</p>
+                  <p className="mt-1.5 text-sm sm:text-base font-medium text-[var(--foreground)]">React.js, Next.js, Full-Stack &amp; AI Systems</p>
                 </div>
               </div>
             </div>

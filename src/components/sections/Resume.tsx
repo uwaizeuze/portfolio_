@@ -62,6 +62,7 @@ function SkillBar({
         <div
           className="skill-bar-fill"
           style={{
+            width,
             background: `linear-gradient(90deg, ${color}, color-mix(in srgb, ${color} 60%, #6366f1))`,
             transitionDelay: inView ? `${delay}s` : "0s",
           }}
@@ -199,22 +200,37 @@ export function Resume() {
             description="Recruiter-ready profile based on verified production experience, technical competencies, and academic background."
           />
 
-          <MagneticButton strength={0.3}>
+          <div className="flex flex-wrap items-center gap-3">
+            <MagneticButton strength={0.3}>
+              <a
+                href="/resume.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="pointer"
+                className="group inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-black shadow-md transition-all hover:opacity-90 hover:shadow-xl hover:shadow-[var(--accent)]/25"
+              >
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                <span>Preview / Print PDF</span>
+              </a>
+            </MagneticButton>
+
             <a
               href="/resume.html"
-              target="_blank"
-              rel="noopener noreferrer"
+              download="Owais-Ahmad-Resume.html"
               data-cursor="pointer"
-              className="group inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-black shadow-md transition-all hover:opacity-90 hover:shadow-xl hover:shadow-[var(--accent)]/25"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
               <span>Download Resume</span>
             </a>
-          </MagneticButton>
+          </div>
         </div>
 
         {/* Professional Summary */}
@@ -225,11 +241,16 @@ export function Resume() {
           transition={{ duration: 0.6 }}
           className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/70 p-6 backdrop-blur-sm"
         >
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
-            <span>●</span>
-            <span className="font-semibold">Professional Summary</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
+            <div className="flex items-center gap-2">
+              <span>●</span>
+              <span className="font-semibold">Professional Summary</span>
+            </div>
+            <span className="text-[11px] text-[var(--muted)] normal-case tracking-normal">
+              {personalInfo.location}
+            </span>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--foreground)] sm:text-base">
+          <p className="mt-3 text-sm sm:text-base leading-[1.75] text-[var(--foreground)]">
             {summary}
           </p>
         </motion.div>
@@ -397,17 +418,25 @@ export function Resume() {
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <h4 className="text-base font-bold text-[var(--foreground)]">
-                          {proj.title}
-                        </h4>
+                        <div>
+                          {proj.status && (
+                            <span className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-emerald-400">
+                              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                              {proj.status}
+                            </span>
+                          )}
+                          <h4 className="text-base font-bold text-[var(--foreground)]">
+                            {proj.title}
+                          </h4>
+                        </div>
                         {proj.links.length > 0 && proj.links[0]?.url && (
                           <a
                             href={proj.links[0].url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="shrink-0 font-mono text-xs text-[var(--accent)] hover:underline"
+                            className="shrink-0 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-black"
                           >
-                            Live ↗
+                            {proj.links[0].label === "Visit Live Project" ? "Visit Live ↗" : "Live ↗"}
                           </a>
                         )}
                       </div>
@@ -472,9 +501,13 @@ export function Resume() {
                     </div>
                   </div>
 
-                  {/* Certifications placeholder row */}
+                  {/* Certifications / Focus tags */}
                   <div className="mt-4 flex flex-wrap gap-2 border-t border-[var(--border)] pt-4">
-                    {["React.js Specialist", "Full Stack Development", "AI & LLM Integration"].map((cert) => (
+                    {[
+                      "React.js & Next.js Specialist",
+                      "3D Geospatial & PostGIS",
+                      "Gemini AI & OpenAI Agents",
+                    ].map((cert) => (
                       <span
                         key={cert}
                         className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1 font-mono text-[10px] text-[var(--muted)]"

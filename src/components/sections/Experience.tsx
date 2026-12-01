@@ -39,10 +39,10 @@ function ExperienceCard({
       <div className="glass-card group p-6 transition-all duration-300 hover:border-[var(--accent)]/40 hover:shadow-xl hover:shadow-[var(--accent)]/5 md:p-8">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h3 className="text-xl font-semibold text-[var(--foreground)] transition-colors group-hover:text-[var(--accent)]">
+            <h3 className="font-display text-xl font-semibold text-[var(--foreground)] transition-colors group-hover:text-[var(--accent)]">
               {job.role}
             </h3>
-            <p className="mt-1 font-semibold text-[var(--accent)]">{job.company}</p>
+            <p className="mt-1 text-sm sm:text-base font-semibold text-[var(--accent)]">{job.company}</p>
             <p className="mt-0.5 text-sm text-[var(--muted)]">{job.location}</p>
           </div>
           <span className="mt-2 inline-flex shrink-0 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-xs text-[var(--muted)] sm:mt-0">
@@ -51,16 +51,16 @@ function ExperienceCard({
         </div>
 
         <ul className="mt-6 space-y-3">
-          {job.highlights.map((highlight, i) => (
+          {job.highlights.map((bullet, i) => (
             <motion.li
               key={i}
               initial={{ opacity: 0, x: -10 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ delay: index * 0.12 + 0.2 + i * 0.05 }}
-              className="flex gap-3 text-sm leading-relaxed text-[var(--muted)]"
+              className="flex gap-3 text-sm sm:text-[15px] leading-relaxed text-[var(--muted)]"
             >
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-              {highlight}
+              {bullet}
             </motion.li>
           ))}
         </ul>

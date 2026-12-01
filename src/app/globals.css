@@ -25,6 +25,15 @@
 
   html {
     scroll-behavior: auto;
+    font-size: 16px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    letter-spacing: -0.025em;
   }
 
   html.lenis,
@@ -56,7 +65,11 @@
     background-color: var(--background);
     color: var(--foreground);
     @apply antialiased;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
     font-feature-settings: "rlig" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
     transition: background-color 0.4s ease, color 0.4s ease;
   }
 

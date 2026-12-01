@@ -68,7 +68,7 @@ export function Navbar() {
           <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs font-bold text-[var(--accent)] transition-all group-hover:border-[var(--accent)]/60 group-hover:shadow-sm group-hover:shadow-[var(--accent)]/20">
             {initials}
           </span>
-          <span className="hidden sm:inline text-[var(--foreground)] transition-colors group-hover:text-[var(--accent)]">Owais</span>
+          <span className="hidden sm:inline font-display text-base font-semibold tracking-tight text-[var(--foreground)] transition-colors group-hover:text-[var(--accent)]">Owais</span>
         </a>
 
         <div className="hidden items-center gap-1 md:flex">
@@ -78,7 +78,7 @@ export function Navbar() {
               href={link.href}
               data-cursor="pointer"
               className={cn(
-                "relative px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors",
+                "relative px-3.5 py-2 font-mono text-xs uppercase tracking-[0.14em] transition-colors",
                 activeSection === link.href.replace("#", "")
                   ? "text-[var(--accent)]"
                   : "text-[var(--muted)] hover:text-[var(--foreground)]"

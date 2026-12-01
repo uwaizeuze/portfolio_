@@ -5,10 +5,31 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
 import { skills } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-// Split 19 skills into 3 concentric orbital rings designed to fit within viewport height
-const ring1Skills = ["React.js", "Next.js", "TypeScript", "Tailwind CSS"];
-const ring2Skills = ["Redux Toolkit", "Zustand", "React Query", "Context API", "JavaScript", "HTML5", "CSS3"];
-const ring3Skills = ["Node.js", "Express.js", "MongoDB", "REST APIs", "JWT Auth", "Axios", "Git", "Bootstrap"];
+// Split skills into 3 balanced concentric orbital rings
+const ring1Skills = ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "Three.js"];
+const ring2Skills = [
+  "MapLibre GL JS",
+  "Zustand",
+  "Redux Toolkit",
+  "React Query",
+  "Context API",
+  "Gemini AI",
+  "OpenAI",
+  "JavaScript",
+  "HTML5 / CSS3",
+];
+const ring3Skills = [
+  "Node.js",
+  "Express.js",
+  "PostgreSQL",
+  "PostGIS",
+  "Redis",
+  "MongoDB",
+  "REST APIs",
+  "JWT Auth",
+  "Vercel",
+  "Git & GitHub",
+];
 
 function OrbitBadge({
   skill,
@@ -132,13 +153,13 @@ export function Skills() {
         {/* ── Constellation View (Desktop & Tablet) ── */}
         <div className="w-full flex justify-center items-center">
           {viewMode === "constellation" ? (
-            <div className="relative hidden h-[450px] w-full max-w-[520px] items-center justify-center md:flex">
+            <div className="relative hidden h-[520px] w-full max-w-[580px] items-center justify-center md:flex">
               
               {/* Concentric SVG Guide Circles */}
               <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-25">
-                <circle cx="50%" cy="50%" r="85" fill="none" stroke="var(--accent)" strokeWidth="1" strokeDasharray="3 3" />
-                <circle cx="50%" cy="50%" r="145" fill="none" stroke="var(--border)" strokeWidth="1" strokeDasharray="4 4" />
-                <circle cx="50%" cy="50%" r="205" fill="none" stroke="var(--border)" strokeWidth="1" strokeDasharray="5 5" />
+                <circle cx="50%" cy="50%" r="88" fill="none" stroke="var(--accent)" strokeWidth="1" strokeDasharray="3 3" />
+                <circle cx="50%" cy="50%" r="156" fill="none" stroke="var(--border)" strokeWidth="1" strokeDasharray="4 4" />
+                <circle cx="50%" cy="50%" r="226" fill="none" stroke="var(--border)" strokeWidth="1" strokeDasharray="5 5" />
               </svg>
 
               {/* Center Core Nucleus */}
@@ -149,39 +170,39 @@ export function Skills() {
                 <span className="font-mono text-[8px] text-[var(--muted)]">4+ Yrs</span>
               </div>
 
-              {/* Ring 1 (Core - 4 items: React, Next, TS, Tailwind) */}
+              {/* Ring 1 (Core & 3D) */}
               {ring1Skills.map((skill, i) => (
                 <OrbitBadge
                   key={skill}
                   skill={skill}
                   index={i}
                   total={ring1Skills.length}
-                  radius={85}
-                  offsetAngle={0.4}
+                  radius={88}
+                  offsetAngle={0.3}
                 />
               ))}
 
-              {/* Ring 2 (State & Architecture - 7 items) */}
+              {/* Ring 2 (State, Geo & AI) */}
               {ring2Skills.map((skill, i) => (
                 <OrbitBadge
                   key={skill}
                   skill={skill}
                   index={i}
                   total={ring2Skills.length}
-                  radius={145}
+                  radius={156}
                   offsetAngle={0.2}
                 />
               ))}
 
-              {/* Ring 3 (Backend & Full-Stack - 8 items) */}
+              {/* Ring 3 (Backend, Spatial DB, Cache & Cloud) */}
               {ring3Skills.map((skill, i) => (
                 <OrbitBadge
                   key={skill}
                   skill={skill}
                   index={i}
                   total={ring3Skills.length}
-                  radius={205}
-                  offsetAngle={0.1}
+                  radius={226}
+                  offsetAngle={0.12}
                 />
               ))}
             </div>

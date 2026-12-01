@@ -5,6 +5,7 @@ import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvide
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import { CustomCursor } from "@/components/cursor/CustomCursor";
 import { Navbar } from "@/components/layout/Navbar";
+import { FloatingCommunication } from "@/components/assistant/FloatingCommunication";
 import type { ReactNode } from "react";
 
 interface AppProvidersProps {
@@ -19,6 +20,7 @@ export function AppProviders({ children }: AppProvidersProps) {
         <CustomCursor />
         <Navbar />
         {children}
+        <FloatingCommunication />
       </SmoothScrollProvider>
     </ThemeProvider>
   );

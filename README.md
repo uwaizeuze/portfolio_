@@ -55,9 +55,19 @@ src/
 └── lib/              # Utilities & schemas
 ```
 
-## Contact Form
+## Contact Form & AI Integrations
 
-The contact API route validates submissions with Zod. Connect an email service (Resend, SendGrid) in `src/app/api/contact/route.ts` for production delivery.
+Copy `.env.example` to `.env.local` and configure:
+
+- `SMTP_HOST`: Gmail SMTP host (`smtp.gmail.com`)
+- `SMTP_PORT`: SMTP port (`465` for SSL or `587` for STARTTLS)
+- `SMTP_USER`: Your Gmail address (`owaisibnkhursheed@gmail.com`)
+- `SMTP_PASS`: 16-character Google App Password (requires 2-Step Verification enabled on Google Account)
+- `CONTACT_EMAIL`: Destination inbox (`owaisibnkhursheed@gmail.com`)
+- `EMAIL_FROM` *(optional)*: Display sender header (defaults to `"Owais Ahmad Portfolio" <SMTP_USER>`)
+- `GEMINI_API_KEY` / `OPENAI_API_KEY` *(optional)*: Enables live LLM responses in the Portfolio AI Assistant and AI-Powered WhatsApp Message Builder.
+
+The contact API (`src/app/api/contact/route.ts`) runs on the Node.js runtime, validates submissions with Zod, enforces rate limiting and honeypot spam checks, and sends HTML/text emails via Gmail SMTP (Nodemailer) with `Reply-To` set to the visitor's email.
 
 ## License
 

@@ -145,7 +145,7 @@ export function Hero() {
 
             {/* ── TEXT CONTENT ── */}
             <div className="flex-1 text-center lg:text-left">
-              <h1 className="text-balance text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">
+              <h1 className="font-display text-balance text-5xl font-bold tracking-tight leading-[1.04] sm:text-6xl md:text-7xl lg:text-[4.75rem]">
                 <span
                   ref={firstRef}
                   style={{ opacity: 0 }}
@@ -167,7 +167,7 @@ export function Hero() {
               <p
                 ref={subtitleRef}
                 style={{ opacity: 0 }}
-                className="mx-auto mt-5 max-w-2xl font-mono text-sm uppercase tracking-wider text-[var(--accent)] lg:mx-0 sm:text-base"
+                className="mx-auto mt-5 max-w-2xl font-mono text-sm uppercase tracking-[0.14em] text-[var(--accent)] lg:mx-0 sm:text-base"
               >
                 {personalInfo.title}
               </p>
@@ -175,7 +175,7 @@ export function Hero() {
               <p
                 ref={summaryRef}
                 style={{ opacity: 0 }}
-                className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[var(--muted)] lg:mx-0 sm:text-lg"
+                className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[var(--muted)] lg:mx-0 sm:text-lg md:text-[1.125rem]"
               >
                 {shortSummary}
               </p>
@@ -204,10 +204,10 @@ export function Hero() {
                 transition={{ delay: 1.4, duration: 0.6 }}
                 className="mt-6 flex flex-wrap items-center justify-center gap-2 lg:justify-start"
               >
-                {["React.js", "Next.js", "TypeScript", "Node.js", "AI/LLM"].map((tech) => (
+                {["React.js", "Next.js", "TypeScript", "Three.js", "PostgreSQL", "Gemini AI"].map((tech) => (
                   <span
                     key={tech}
-                    className="skill-badge rounded-full border border-[var(--border)] bg-[var(--surface)]/70 px-3 py-1 font-mono text-[11px] text-[var(--muted)] backdrop-blur-sm"
+                    className="skill-badge rounded-full border border-[var(--border)] bg-[var(--surface)]/75 px-3.5 py-1.5 font-mono text-xs text-[var(--muted)] backdrop-blur-sm"
                   >
                     {tech}
                   </span>

@@ -9,8 +9,21 @@ export function LoadingScreen() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const duration = 1800;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const alreadyShown =
+      typeof window !== "undefined" &&
+      window.sessionStorage.getItem("portfolio_loaded") === "1";
+
+    if (prefersReduced || alreadyShown) {
+      setIsLoading(false);
+      return;
+    }
+
+    const duration = 450;
     const start = Date.now();
+    let finishTimeout: ReturnType<typeof setTimeout> | undefined;
 
     const interval = setInterval(() => {
       const elapsed = Date.now() - start;
@@ -19,11 +32,19 @@ export function LoadingScreen() {
 
       if (p >= 100) {
         clearInterval(interval);
-        setTimeout(() => setIsLoading(false), 300);
+        finishTimeout = setTimeout(() => {
+          setIsLoading(false);
+          try {
+            window.sessionStorage.setItem("portfolio_loaded", "1");
+          } catch {}
+        }, 120);
       }
     }, 16);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (finishTimeout) clearTimeout(finishTimeout);
+    };
   }, []);
 
   return (
@@ -33,14 +54,14 @@ export function LoadingScreen() {
           key="loader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
-          className="fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-[#050505]"
+          transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+          className="pointer-events-none fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-[#050505]"
         >
-          <div className="mb-8 flex h-[120px] w-[120px] items-center justify-center">
-            <div className="h-16 w-16 animate-spin rounded-full border-2 border-[#00f0ff]/20 border-t-[#00f0ff]" />
+          <div className="mb-6 flex h-[96px] w-[96px] items-center justify-center">
+            <div className="h-14 w-14 animate-spin rounded-full border-2 border-[#00f0ff]/20 border-t-[#00f0ff]" />
           </div>
 
-          <p className="mb-6 font-mono text-sm uppercase tracking-[0.3em] text-[#00f0ff]">
+          <p className="mb-5 font-mono text-sm uppercase tracking-[0.3em] text-[#00f0ff]">
             {personalInfo.name}
           </p>
 

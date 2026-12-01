@@ -1,7 +1,28 @@
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  shortTitle: string;
+  status?: string;
+  screenshot?: string;
+  description: string;
+  tags: readonly string[];
+  links: readonly ProjectLink[];
+  highlights: readonly string[];
+}
+
+const WHATSAPP_NUMBER = "916006212896";
+const WHATSAPP_DEFAULT_MESSAGE =
+  "Hi, I came across your portfolio and would like to discuss a professional opportunity.";
+
 export const personalInfo = {
   name: "Owais Ahmad",
-  title: "Software Engineer — React.js / Next.js / Frontend Specialist",
-  location: "Rainawari, Srinagar, India",
+  title: "Software Engineer — React.js / Next.js / Full-Stack & AI",
+  location: "Srinagar, Jammu & Kashmir, India",
   coordinates: {
     lat: 34.0837,
     lng: 74.7973,
@@ -12,16 +33,22 @@ export const personalInfo = {
     utcOffset: "+05:30",
   },
   phone: "+91 6006212896",
+  whatsapp: {
+    number: "+91 6006212896",
+    digits: WHATSAPP_NUMBER,
+    defaultMessage: WHATSAPP_DEFAULT_MESSAGE,
+    url: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_DEFAULT_MESSAGE)}`,
+  },
   email: "owaisibnkhursheed@gmail.com",
   linkedin: "https://linkedin.com/in/owais-ahmad-87093a225",
   linkedinHandle: "linkedin.com/in/owais-ahmad-87093a225",
 } as const;
 
 export const summary =
-  "Software Engineer with 4+ years of experience building scalable, user-focused web applications using React.js, Next.js, TypeScript, Node.js, Express.js, and MongoDB. Skilled across the modern frontend stack, with a track record of delivering high-performance responsive interfaces, secure enterprise authentication systems, CMS platforms, and pragmatic AI & automation integrations.";
+  "Software Engineer with 4+ years of experience building scalable, user-focused web applications and AI-powered platforms using React.js, Next.js, TypeScript, Node.js, Express.js, PostgreSQL/PostGIS, and MongoDB. Experienced across the modern full stack, delivering interactive 3D geospatial intelligence interfaces with MapLibre GL JS and Three.js, Redis caching layers, secure enterprise authentication systems, CMS platforms, and Gemini AI / OpenAI agent integrations.";
 
 export const shortSummary =
-  "Building scalable web applications, responsive frontend architectures, and modern AI & automation workflows with React, Next.js, and Node.js.";
+  "Building scalable full-stack web applications, interactive 3D geospatial platforms, and AI agent workflows with Next.js, React, TypeScript, and modern LLM integrations.";
 
 export const skills = [
   "JavaScript (ES6+)",
@@ -30,6 +57,8 @@ export const skills = [
   "CSS3",
   "React.js",
   "Next.js",
+  "Three.js",
+  "MapLibre GL JS",
   "Redux Toolkit",
   "Context API",
   "React Query",
@@ -38,10 +67,16 @@ export const skills = [
   "Bootstrap",
   "Node.js",
   "Express.js",
+  "PostgreSQL",
+  "PostGIS",
+  "Redis",
   "MongoDB",
+  "Gemini AI",
+  "OpenAI",
   "RESTful APIs",
   "JWT Authentication",
   "Axios",
+  "Vercel",
   "Git & GitHub",
 ] as const;
 
@@ -51,14 +86,20 @@ export const categorizedSkills = {
     { name: "Next.js (App Router)", level: "Advanced", years: "3+ yrs" },
     { name: "TypeScript", level: "Advanced", years: "3+ yrs" },
     { name: "Tailwind CSS & CSS3", level: "Expert", years: "4+ yrs" },
+    { name: "MapLibre GL JS & Three.js", level: "Advanced", years: "2+ yrs" },
     { name: "Zustand & Redux Toolkit", level: "Advanced", years: "3+ yrs" },
     { name: "React Query & Context API", level: "Advanced", years: "3+ yrs" },
   ],
   aiAndAutomation: [
     {
-      name: "AI Integration",
+      name: "Gemini AI & OpenAI",
       level: "Advanced",
-      desc: "Embedding intelligent features into React & Next.js applications",
+      desc: "Multi-provider LLM integration, structured outputs & streaming UX",
+    },
+    {
+      name: "AI Agents & Tool Calling",
+      level: "Advanced",
+      desc: "Autonomous planning, geospatial tool calling & multi-step workflows",
     },
     {
       name: "RAG Architecture",
@@ -66,29 +107,27 @@ export const categorizedSkills = {
       desc: "Context grounding with vector search & document chunking",
     },
     {
-      name: "AI Agents",
-      level: "Advanced",
-      desc: "Autonomous planning, tool calling, and multi-step workflows",
-    },
-    {
       name: "API Automation",
       level: "Expert",
-      desc: "Automated REST data pipelines, template processing & webhooks",
+      desc: "Automated REST data pipelines, live feeds, template processing & webhooks",
     },
     {
-      name: "LLM Integration",
+      name: "AI Integration",
       level: "Advanced",
-      desc: "Structured outputs, streaming UI responses, and prompt tuning",
+      desc: "Embedding intelligent workflows into React & Next.js applications",
     },
   ],
   backend: [
     { name: "Node.js & Express.js", level: "Advanced", years: "3+ yrs" },
+    { name: "PostgreSQL & PostGIS", level: "Advanced", years: "2+ yrs" },
+    { name: "Redis Caching", level: "Advanced", years: "2+ yrs" },
     { name: "MongoDB & Mongoose", level: "Advanced", years: "3+ yrs" },
     { name: "RESTful API Integration", level: "Expert", years: "4+ yrs" },
     { name: "JWT & Role-Based Auth", level: "Advanced", years: "3+ yrs" },
   ],
   toolsAndWorkflow: [
     { name: "Git & Version Control", level: "Expert" },
+    { name: "Vercel & Production Testing", level: "Advanced" },
     { name: "Chrome Extension API", level: "Advanced" },
     { name: "Vite & Webpack", level: "Advanced" },
     { name: "Postman & API Debugging", level: "Expert" },
@@ -99,11 +138,20 @@ export const aiAutomationPillars = [
   {
     id: "ai-integration",
     title: "AI Integration",
-    tagline: "Intelligent Frontend Experiences",
+    tagline: "Intelligent Full-Stack Interfaces",
     icon: "sparkles",
     description:
-      "Integrating AI capabilities directly into modern React and Next.js interfaces with seamless state synchronization, optimistic updates, and clean fallback UX.",
-    tags: ["Next.js App Router", "Optimistic UI", "Vercel AI"],
+      "Integrating AI capabilities directly into React and Next.js interfaces—from geospatial discovery in GeoVista AI to responsive state sync and reliable fallback UX.",
+    tags: ["Next.js App Router", "Gemini AI", "OpenAI"],
+  },
+  {
+    id: "ai-agents",
+    title: "AI Agents & Tool Calling",
+    tagline: "Autonomous Geospatial & Task Logic",
+    icon: "bot",
+    description:
+      "Engineering agents that dynamically invoke tools, validate JSON schemas, and orchestrate spatial search, smart navigation, and location-aware actions.",
+    tags: ["Function Calling", "Geospatial AI", "Schema Validation"],
   },
   {
     id: "rag",
@@ -111,35 +159,26 @@ export const aiAutomationPillars = [
     tagline: "Context-Aware Knowledge Retrieval",
     icon: "database",
     description:
-      "Grounding LLM interactions in verified private and enterprise documents via semantic vector search, efficient chunking, and similarity re-ranking.",
-    tags: ["Vector Search", "Embeddings", "Context Grounding"],
-  },
-  {
-    id: "ai-agents",
-    title: "AI Agents",
-    tagline: "Autonomous Tool Calling & Logic",
-    icon: "bot",
-    description:
-      "Building agents that dynamically select tools, validate JSON schemas, and orchestrate multi-step reasoning cycles to solve non-trivial business tasks.",
-    tags: ["Function Calling", "ReAct Loops", "Schema Validation"],
+      "Grounding LLM interactions in verified enterprise documents and spatial data via semantic retrieval, structured context injection, and PostgreSQL/PostGIS backing.",
+    tags: ["PostGIS Queries", "Context Grounding", "Embeddings"],
   },
   {
     id: "api-automation",
-    title: "API Automation",
-    tagline: "Dynamic Pipelines & Workflow Sync",
+    title: "API Automation & Caching",
+    tagline: "Real-Time Feeds & Workflow Sync",
     icon: "cpu",
     description:
-      "Automating complex RESTful workflows, variable extraction from document templates (e.g. in Legacy Assurance), and background task dispatching.",
-    tags: ["REST APIs", "Document Parsing", "Webhook Triggers"],
+      "Automating real-time traffic and weather REST pipelines with Redis caching, plus AI-driven placeholder extraction and campaign workflows in Legacy Assurance.",
+    tags: ["REST APIs", "Redis Caching", "Document Parsing"],
   },
   {
     id: "llm-integration",
-    title: "LLM Integration",
+    title: "Multi-LLM Engineering",
     tagline: "Structured Outputs & Streaming UI",
     icon: "message",
     description:
-      "Connecting modern LLMs (OpenAI, Anthropic) with streaming token interfaces, markdown rendering, syntax highlighting, and guardrails against bad outputs.",
-    tags: ["Streaming SSE", "Structured Outputs", "Prompt Engineering"],
+      "Connecting Gemini AI and OpenAI models with structured tool schemas, streaming UI responses, markdown rendering, and server-side validation guardrails.",
+    tags: ["Gemini & OpenAI", "Structured Outputs", "Prompt Engineering"],
   },
 ] as const;
 
@@ -186,7 +225,44 @@ export const experience = [
   },
 ] as const;
 
-export const projects = [
+export const projects: readonly ProjectItem[] = [
+  {
+    id: "geovista-ai",
+    title: "GeoVista AI — AI-Powered 3D Geospatial Intelligence Platform",
+    shortTitle: "GeoVista AI",
+    status: "Active Development",
+    description:
+      "AI-powered 3D geospatial intelligence platform featuring interactive 3D maps and terrain visualization, Gemini AI & OpenAI agent tool calling, real-time traffic and weather integration, smart navigation, geospatial search, and location-based emergency assistance.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "MapLibre GL JS",
+      "Three.js",
+      "Zustand",
+      "PostgreSQL",
+      "PostGIS",
+      "Redis",
+      "Gemini AI",
+      "OpenAI",
+      "AI Agents",
+      "REST APIs",
+      "Vercel",
+    ],
+    links: [
+      {
+        label: "Visit Live Project",
+        url: "https://geovista-ai.vercel.app",
+      },
+    ],
+    highlights: [
+      "Architected the full-stack Next.js and TypeScript platform with Zustand state management, REST API integrations, and Vercel production deployment.",
+      "Built interactive 3D maps, terrain visualization, and interactive mini maps powered by MapLibre GL JS and Three.js.",
+      "Integrated Gemini AI and OpenAI agents with structured tool calling for geospatial search, local discovery, and smart navigation.",
+      "Implemented real-time traffic and weather integrations alongside route visualization and location-based emergency assistance.",
+      "Engineered cloud database persistence and caching with PostgreSQL, PostGIS, and Redis, backed by production testing.",
+    ],
+  },
   {
     id: "cersai",
     title: "CERSAI — Central Registry Platform",
@@ -258,7 +334,7 @@ export const projects = [
       "Built a Chrome extension using React.js and TypeScript to support developer productivity workflows.",
     ],
   },
-] as const;
+];
 
 export const education = {
   degree: "Bachelor of Computer Applications (BCA)",

@@ -28,8 +28,9 @@ export function LocationCard() {
     return () => clearInterval(interval);
   }, []);
 
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${personalInfo.coordinates.lat},${personalInfo.coordinates.lng}`;
-  const embedMapUrl = `https://maps.google.com/maps?q=${personalInfo.coordinates.lat},${personalInfo.coordinates.lng}&hl=en&z=13&output=embed`;
+  const cityQuery = encodeURIComponent(personalInfo.location);
+  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${cityQuery}`;
+  const embedMapUrl = `https://maps.google.com/maps?q=${cityQuery}&ll=${personalInfo.coordinates.lat},${personalInfo.coordinates.lng}&hl=en&z=11&output=embed`;
 
   return (
     <motion.div
@@ -52,10 +53,10 @@ export function LocationCard() {
                 Location & Timezone
               </span>
             </div>
-            <h3 className="mt-1 text-lg font-bold text-[var(--foreground)]">
+            <h3 className="mt-1 font-display text-lg sm:text-xl font-bold text-[var(--foreground)]">
               {personalInfo.location}
             </h3>
-            <p className="font-mono text-xs text-[var(--muted)]">
+            <p className="mt-0.5 text-xs sm:text-[13px] text-[var(--muted)]">
               {personalInfo.coordinates.city}, {personalInfo.coordinates.region} • {personalInfo.coordinates.country}
             </p>
           </div>
@@ -65,13 +66,16 @@ export function LocationCard() {
             animate={{ opacity: isClient ? 1 : 0.5 }}
             className="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2 text-left sm:text-right"
           >
-            <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">
+            <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
               Local Time (IST)
             </span>
-            <span className="font-mono text-sm sm:text-base font-bold text-[var(--accent)]">
+            <span
+              suppressHydrationWarning
+              className="font-mono text-sm sm:text-base font-bold text-[var(--accent)]"
+            >
               {isClient ? srinagarTime : "—:—:— AM"}
             </span>
-            <span className="block font-mono text-[9px] text-[var(--muted)]">
+            <span className="block font-mono text-[11px] text-[var(--muted)]">
               UTC {personalInfo.coordinates.utcOffset}
             </span>
           </motion.div>
@@ -88,11 +92,10 @@ export function LocationCard() {
             referrerPolicy="no-referrer-when-downgrade"
           />
 
-          {/* Pin overlay */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--accent)] shadow-lg shadow-[var(--accent)]/40">
-              <div className="h-2.5 w-2.5 rounded-full bg-black" />
-            </div>
+          {/* City-level region indicator (no residential pinpoint) */}
+          <div className="pointer-events-none absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)]/90 px-2.5 py-1 font-mono text-[10px] text-[var(--foreground)] backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+            <span>{personalInfo.coordinates.city} City • City-Level View</span>
           </div>
 
           {/* Open Maps link */}

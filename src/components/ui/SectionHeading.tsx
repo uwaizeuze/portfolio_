@@ -47,7 +47,7 @@ export function SectionHeading({
         </span>
       </div>
 
-      <h2 className="text-balance text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl md:text-5xl leading-tight">
+      <h2 className="font-display text-balance text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl md:text-5xl leading-[1.15]">
         {title}
       </h2>
 
@@ -58,7 +58,7 @@ export function SectionHeading({
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.15 }}
           className={cn(
-            "mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-lg",
+            "mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-[1.1rem]",
             align === "center" && "mx-auto"
           )}
         >

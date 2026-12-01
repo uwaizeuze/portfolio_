@@ -19,6 +19,7 @@ export function CustomCursor() {
   const [particles, setParticles] = useState<Particle[]>([]);
   const particleId = useRef(0);
   const mouseRef = useRef({ x: 0, y: 0 });
+  const timersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
 
   const cursorX = useSpring(0, { stiffness: 500, damping: 28, mass: 0.5 });
   const cursorY = useSpring(0, { stiffness: 500, damping: 28, mass: 0.5 });
@@ -34,16 +35,19 @@ export function CustomCursor() {
       opacity: 0.6,
       size: Math.random() * 4 + 2,
     };
-    setParticles((prev) => [...prev.slice(-20), particle]);
+    setParticles((prev) => [...prev.slice(-16), particle]);
 
-    setTimeout(() => {
+    const timer = setTimeout(() => {
+      timersRef.current.delete(timer);
       setParticles((prev) => prev.filter((p) => p.id !== id));
     }, 800);
+    timersRef.current.add(timer);
   }, []);
 
   useEffect(() => {
     if (isTouch) return;
 
+    const activeTimers = timersRef.current;
     document.body.classList.add("interactive");
 
     const onMove = (e: MouseEvent) => {
@@ -73,6 +77,8 @@ export function CustomCursor() {
     document.addEventListener("mouseover", onOver);
 
     return () => {
+      activeTimers.forEach((t) => clearTimeout(t));
+      activeTimers.clear();
       document.body.classList.remove("interactive");
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mousedown", onDown);
